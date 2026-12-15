@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbler Lockpicking</title>
+<meta name="description" content="A lockpicking game you play by touch, for iPhone and iPhone Duo. 72 locks, nine places, one new Daily Lock every day.">
+<meta property="og:title" content="Tumbler Lockpicking">
+<meta property="og:description" content="Feel every pin. Open the lock. A lockpicking game for iPhone and iPhone Duo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tumblerlockpicking.github.io/game/">
+<meta property="og:image" content="https://tumblerlockpicking.github.io/game/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0a08">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{color-scheme:dark;--night:#0d0a08;--ink:#241a12;--bone:#f1e8d0;--dim:#b9ac90;--lamp:#f0ac56;--red:#c8402c;--green:#5e9a6c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--bone);font:18px/1.6 "American Typewriter","Courier Prime",Rockwell,Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+img,video,canvas{display:block;max-width:100%}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-weight:700;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,58px);margin-bottom:18px}
+h3{font-size:22px;margin-bottom:6px}
+p{max-width:38em;text-wrap:pretty}
+a{color:var(--lamp)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(64px,9vw,128px)}
+.soft{color:var(--dim)}
+figcaption{margin-top:14px;font-size:16px;line-height:1.5;color:var(--dim)}
+figcaption b{display:block;color:var(--bone);font-size:19px}
+
+.dev{background:#000;border:solid #221c17;box-shadow:0 0 0 1px #54463a,0 30px 60px rgba(0,0,0,.65);overflow:hidden}
+.dev video{width:100%;height:auto}
+.phone{border-width:7px;border-radius:44px}
+.duo{border-width:clamp(5px,.8vw,9px);border-radius:clamp(16px,2.4vw,28px)}
+
+.hero{position:relative;padding-block:clamp(44px,7vw,90px) clamp(56px,8vw,110px);text-align:center;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:min(820px,100%);z-index:-1;background:linear-gradient(#0d0a0899,#0d0a0866 45%,var(--night)),url(img/place-title.jpg) 50% 70%/cover}
+.hero h1{font-size:clamp(52px,12vw,150px);letter-spacing:.04em;line-height:1}
+.hero .bar{width:min(440px,70%);height:4px;background:var(--red);margin:18px auto 16px}
+.hero .tag{font-size:clamp(20px,2.6vw,28px);margin-inline:auto}
+.hero .when{margin:8px auto 0;color:var(--lamp)}
+.hero .dev{margin-top:clamp(32px,5vw,56px)}
+.pause{margin-top:18px;background:none;border:1px solid #6b5b48;color:var(--bone);font:inherit;font-size:16px;padding:9px 18px;border-radius:4px;cursor:pointer}
+.pause:hover{border-color:var(--lamp)}
+
+.paper{background:linear-gradient(#efdfbcb8,#efdfbcb8),#e9dfc0 url(img/paper.jpg) 0 0/700px;color:var(--ink)}
+.paper figcaption,.paper .soft{color:#5d4f3d}
+.paper .dev{box-shadow:0 24px 44px rgba(50,35,15,.45)}
+.how{display:grid;grid-template-columns:minmax(0,1fr) min(340px,34%);gap:clamp(32px,7vw,96px);align-items:center}
+.how ol{list-style:none;margin-top:34px;display:grid;gap:22px}
+.how li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:18px;align-items:baseline}
+.how li b{font-size:28px;line-height:1;color:var(--red)}
+
+.lies{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,300px));gap:clamp(24px,4vw,56px);align-items:center;justify-content:space-between}
+.lies figure{align-self:start}
+
+.fold{background:#15110d}
+.fold>.in>p{margin-bottom:44px}
+.poses{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.72fr);gap:clamp(24px,4vw,56px);align-items:end;margin-top:clamp(56px,7vw,96px)}
+/* A half-open Duo: one video drawn on two hinged halves. */
+.hinge{display:flex}
+.hinge.laptop{flex-direction:column}
+.hinge canvas{width:50%;height:auto;background:#000;border:clamp(4px,.6vw,7px) solid #221c17}
+.hinge.laptop canvas{width:100%}
+.book canvas:first-of-type{transform-origin:100% 50%;transform:perspective(1200px) rotateY(21deg);border-right:0;border-radius:20px 0 0 20px}
+.book canvas:last-of-type{transform-origin:0 50%;transform:perspective(1200px) rotateY(-21deg);border-left:0;border-radius:0 20px 20px 0;filter:brightness(.88)}
+.laptop canvas:first-of-type{transform-origin:50% 100%;transform:perspective(1100px) rotateX(-7deg);border-bottom:0;border-radius:20px 20px 0 0}
+.laptop canvas:last-of-type{transform-origin:50% 0;transform:perspective(1100px) rotateX(38deg);border-top:0;border-radius:0 0 20px 20px;filter:brightness(.92)}
+.hinge video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+.modes{display:grid;grid-template-columns:min(320px,30%) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.modes .dev+div{margin-top:30px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:30px}
+.two p{font-size:17px;color:var(--dim)}
+
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:40px;list-style:none;counter-reset:n}
+.places li{position:relative;counter-increment:n;background:#000}
+.places img{filter:brightness(1.3);width:100%;aspect-ratio:3/2;object-fit:cover}
+.places div{position:absolute;inset:auto 0 0;padding:44px 16px 12px;background:linear-gradient(transparent,#0d0a08ee);line-height:1.25}
+.places b{font-size:clamp(17px,1.9vw,22px)}
+.places b::before{content:counter(n) ". "}
+.places span{display:block;font-size:15px;color:var(--lamp)}
+
+.deal{text-align:center}
+.deal h2,.deal p{margin-inline:auto}
+.deal .stamp{display:inline-block;margin-top:34px;padding:10px 24px;border:4px solid #3f7a50;outline:1.5px solid #3f7a50;outline-offset:4px;color:#3f7a50;font-size:clamp(20px,3vw,30px);font-weight:700;transform:rotate(-3deg)}
+.deal .stamp+p{margin-top:36px}
+
+.next ul{list-style:none;display:flex;gap:10px;overflow-x:auto;margin-top:36px;padding:0 max(20px,(100% - 1180px)/2) 16px;scroll-snap-type:x proximity}
+.next li{flex:0 0 min(420px,78vw);scroll-snap-align:center;font-size:17px}
+.next img{margin-bottom:10px;aspect-ratio:3/2;object-fit:cover;width:100%}
+
+footer{border-top:1px solid #3a3026;padding-block:34px;font-size:16px;color:var(--dim)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer img{width:44px;height:44px;border-radius:10px}
+footer span{margin-right:auto;color:var(--bone)}
+
+@media(max-width:860px){
+ .how{grid-template-columns:minmax(0,1fr)}
+ .how .phone,.modes>.phone{width:min(300px,78%);margin-inline:auto}
+ .lies{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+ .lies>div:first-child{grid-column:1/-1}
+ .poses{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .poses figure:first-child{grid-column:1/-1}
+ .modes{grid-template-columns:minmax(0,1fr)}
+ .modes>.phone{order:2}
+}
+@media(max-width:560px){
+ body{font-size:17px}
+ .phone{border-width:5px;border-radius:32px}
+ .lies .phone,.poses .phone{border-radius:22px}
+ .places{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .places li:first-child{grid-column:1/-1}
+ .places div{padding:30px 10px 8px}
+ .places span{font-size:14px}
+ .two{grid-template-columns:minmax(0,1fr);gap:20px}
+ .how li{grid-template-columns:4.6em minmax(0,1fr);gap:12px}
+ .how li b{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <h1>TUMBLER</h1>
+    <div class="bar"></div>
+    <p class="tag">A lockpicking game you play by touch.</p>
+    <p class="when">Coming to the App Store for iPhone and iPhone Duo</p>
+    <div class="dev duo"><video src="video/museum.mp4" poster="img/museum.jpg" width="1400" height="984" muted loop playsinline aria-label="The game on an open iPhone Duo. Six pins are set one at a time in a moonlit museum, then the lock springs open and a card is stamped OPEN."></video></div>
+    <button class="pause" type="button">Pause all video</button>
+  </div>
+</header>
+
+<main>
+<section class="paper">
+  <div class="in how">
+    <div>
+      <h2>Your thumbs do the work</h2>
+      <p>It works like a real pin lock. One thumb keeps it under tension while the other works the pick, and your phone's vibration tells you what's happening inside.</p>
+      <ol>
+        <li><b>Hold</b><span>Too little tension and nothing sticks. Too much and it all seizes.</span></li>
+        <li><b>Feel</b><span>One pin at a time is binding. Slide along until you find it.</span></li>
+        <li><b>Lift</b><span>Push up slowly, through the grit, until it clicks.</span></li>
+        <li><b>Open</b><span>Set the last one and the whole thing lets go.</span></li>
+      </ol>
+    </div>
+    <div class="dev phone"><video src="video/office.mp4" poster="img/office.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="A five-pin lock being picked on iPhone"></video></div>
+  </div>
+</section>
+
+<section>
+  <div class="in lies">
+    <div>
+      <h2>Some pins lie</h2>
+      <p class="soft">Spools feel set when they aren't. Serrated pins click more than once. Springs wear out, brass goes soft, and some alarms are listening.</p>
+      <p class="soft" style="margin-top:14px">Then somebody turns off the lights.</p>
+    </div>
+    <figure><div class="dev phone"><video src="video/false.mp4" poster="img/false.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="A lock with two spool pins being picked"></video></div><figcaption><b>The false set</b>It turns. It feels open. It isn't.</figcaption></figure>
+    <figure><div class="dev phone"><video src="video/blind.mp4" poster="img/blind.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="A lock in the Bank with its pins hidden, opened by feel"></video></div><figcaption><b>By feel alone</b>The pins are hidden. You still have your hands.</figcaption></figure>
+  </div>
+</section>
+
+<section class="fold">
+  <div class="in">
+    <h2>iPhone Duo gets a safe dial</h2>
+    <p class="soft">Open it up and the jobs board turns into a dial. Spin it, feel each stop, and the room on the other side changes with it.</p>
+    <div class="dev duo"><video src="video/dial.mp4" poster="img/dial.jpg" width="1280" height="900" muted loop playsinline preload="none" aria-label="A brass safe dial turns from the Apartment to the Jewelry Store and back, and the painted room changes with each stop"></video></div>
+    <div class="poses">
+      <figure><div class="hinge book" data-v="book" data-w="1280" data-h="900" role="img" aria-label="The Duo half open like a book, with the lock on the left side and the pick controls on the right"></div><figcaption><b>Like a book</b>The lock stays clear of the crease. Only the pick crosses it.</figcaption></figure>
+      <figure><div class="hinge laptop" data-v="laptop" data-w="900" data-h="1280" role="img" aria-label="The Duo standing half open like a laptop, with the lock on the upper half and the controls on the lower"></div><figcaption><b>Like a laptop</b>Lock up top, hands down below.</figcaption></figure>
+      <figure><div class="dev phone" style="border-radius:26px"><video src="video/closed.mp4" poster="img/closed.jpg" width="640" height="932" muted loop playsinline preload="none" aria-label="The game on the closed Duo's outer screen"></video></div><figcaption><b>Closed</b>The whole game, on the outer screen.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in modes">
+    <div class="dev phone"><video src="video/endless.mp4" poster="img/endless.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="An Endless run, with each opened lock adding time to the clock"></video></div>
+    <div>
+      <h2>One lock a day. Or all night.</h2>
+      <div class="dev duo" style="margin-top:28px"><video src="video/daily.mp4" poster="img/daily.jpg" width="1200" height="844" muted loop playsinline preload="none" aria-label="A Daily Lock opened in the dark in ten seconds"></video></div>
+      <div class="two">
+        <div><h3>Daily Lock</h3><p>Everyone gets the same one. You get three picks to open it.</p></div>
+        <div><h3>Endless</h3><p>Sixty seconds on the clock. Every lock you open buys more.</p></div>
+        <div><h3>Zen</h3><p>Random locks, slow piano, rain on the window. No clock.</p></div>
+        <div><h3>Three stars</h3><p>Open it, beat par, and never start over. Then do it faster.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="in">
+    <h2>From a garden shed to the vault</h2>
+    <p class="soft">72 locks in nine painted places. Each one teaches you something new, and every place you clear earns a better rank.</p>
+    <ol class="places">
+      <li><img src="img/place-shed.jpg" alt="" loading="lazy"><div><b>Garden Shed</b><span>Hobbyist</span></div></li>
+      <li><img src="img/place-apartment.jpg" alt="" loading="lazy"><div><b>Apartment</b><span>Apprentice</span></div></li>
+      <li><img src="img/place-office.jpg" alt="" loading="lazy"><div><b>Corner Office</b><span>Journeyman</span></div></li>
+      <li><img src="img/place-pharmacy.jpg" alt="" loading="lazy"><div><b>Pharmacy</b><span>Locksmith</span></div></li>
+      <li><img src="img/place-hotel.jpg" alt="" loading="lazy"><div><b>Hotel</b><span>Senior Locksmith</span></div></li>
+      <li><img src="img/place-jewelry.jpg" alt="" loading="lazy"><div><b>Jewelry Store</b><span>Specialist</span></div></li>
+      <li><img src="img/place-museum.jpg" alt="" loading="lazy"><div><b>Museum</b><span>Expert</span></div></li>
+      <li><img src="img/place-bank.jpg" alt="" loading="lazy"><div><b>Bank</b><span>Master</span></div></li>
+      <li><img src="img/place-vault.jpg" alt="" loading="lazy"><div><b>The Vault</b><span>Grandmaster</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="paper deal">
+  <div class="in">
+    <h2>Free to start. Pay once for the rest.</h2>
+    <p>The first three places, the Daily Lock and a run of Endless every day are free. One purchase opens everything else.</p>
+    <div class="stamp">NO ADS. NO SUBSCRIPTION.</div>
+    <p class="soft">No account either, and the game collects nothing about you.</p>
+  </div>
+</section>
+
+<section class="next" id="next">
+  <div class="in">
+    <h2>Already casing the next places</h2>
+    <p class="soft">Paintings from the workbench, for updates after launch. No dates yet.</p>
+  </div>
+  <ul tabindex="0" aria-label="Paintings of future places">
+    <li><img src="img/next-theater.jpg" alt="" loading="lazy">Old Theater</li>
+    <li><img src="img/next-arcade.jpg" alt="" loading="lazy">Arcade</li>
+    <li><img src="img/next-evidence.jpg" alt="" loading="lazy">Evidence Room</li>
+    <li><img src="img/next-dock.jpg" alt="" loading="lazy">Shipping Dock</li>
+    <li><img src="img/next-mansion.jpg" alt="" loading="lazy">Mansion Study</li>
+    <li><img src="img/next-depot.jpg" alt="" loading="lazy">Train Depot</li>
+    <li><img src="img/next-casino.jpg" alt="" loading="lazy">Casino Count Room</li>
+    <li><img src="img/next-storage.jpg" alt="" loading="lazy">Storage Unit</li>
+    <li><img src="img/next-mint.jpg" alt="" loading="lazy">The Mint</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <div class="in"><img src="img/icon.png" alt=""><span>Tumbler Lockpicking</span><a href="../">Support</a><a href="../privacy.html">Privacy policy</a></div>
+</footer>
+
+<script>
+// Half-open Duo: draw each video across two hinged canvases.
+document.querySelectorAll('.hinge').forEach(h=>{
+  const W=+h.dataset.w,H=+h.dataset.h,tall=h.classList.contains('laptop'),w=tall?W:W/2,hh=tall?H/2:H;
+  const v=Object.assign(document.createElement('video'),{src:`video/${h.dataset.v}.mp4`,muted:true,loop:true,playsInline:true,preload:'none'});
+  const cs=[0,1].map(()=>Object.assign(document.createElement('canvas'),{width:w,height:hh}));
+  const draw=src=>cs.forEach((c,i)=>c.getContext('2d').drawImage(src,tall?0:i*w,tall?i*hh:0,w,hh,0,0,w,hh));
+  const img=new Image();img.onload=()=>v.readyState<2&&createImageBitmap(img,{resizeWidth:W,resizeHeight:H}).then(draw);img.src=`img/${h.dataset.v}.jpg`;
+  h.append(v,...cs);
+  const tick=()=>{if(v.readyState>1)draw(v);if(!v.paused)next()};
+  const next=()=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):requestAnimationFrame(tick);
+  v.addEventListener('play',next);
+});
+// Videos play only while they're on screen, and one button stops them all.
+const vids=[...document.querySelectorAll('video')],seen=new Set(),btn=document.querySelector('.pause');
+let off=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sync=()=>{vids.forEach(v=>!off&&seen.has(v)?v.play().catch(()=>{}):v.pause());btn.textContent=off?'Play video':'Pause all video'};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target.matches('video')?e.target:e.target.querySelector('video');e.isIntersecting?seen.add(v):seen.delete(v)});sync()},{threshold:.2});
+vids.forEach(v=>io.observe(v.closest('.hinge')||v));
+btn.onclick=()=>{off=!off;sync()};
+sync();
+</script>
+</body>
+</html>
