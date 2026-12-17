@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://tumblerlockpicking.github.io/game/">
 <meta property="og:image" content="https://tumblerlockpicking.github.io/game/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6847256812">
 <meta name="theme-color" content="#0d0a08">
 <link rel="icon" href="img/icon.png">
 <style>
@@ -38,10 +39,14 @@ figcaption b{display:block;color:var(--bone);font-size:19px}
 
 .hero{position:relative;padding-block:clamp(44px,7vw,90px) clamp(56px,8vw,110px);text-align:center;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0 0 auto;height:min(820px,100%);z-index:-1;background:linear-gradient(#0d0a0899,#0d0a0866 45%,var(--night)),url(img/place-title.jpg) 50% 70%/cover}
-.hero h1{font-size:clamp(52px,12vw,150px);letter-spacing:.04em;line-height:1}
+.hero h1{font-size:clamp(38px,13vw,150px);letter-spacing:.04em;line-height:1}
 .hero .bar{width:min(440px,70%);height:4px;background:var(--red);margin:18px auto 16px}
 .hero .tag{font-size:clamp(20px,2.6vw,28px);margin-inline:auto}
-.hero .when{margin:8px auto 0;color:var(--lamp)}
+.get{display:inline-block;margin:26px auto 0;padding:15px 30px;border-radius:6px;background:linear-gradient(#f3bd73,#d08f3c);color:#1d130a;font-weight:bold;font-size:clamp(19px,2.2vw,23px);line-height:1.3;text-decoration:none;box-shadow:inset 0 1px 0 #ffe2b0,inset 0 -2px 0 #93601f,0 6px 16px #0006}
+.get:hover{filter:brightness(1.08)}
+.get:active{transform:translateY(1px)}
+.get:focus-visible{outline:3px solid var(--bone);outline-offset:4px}
+.hero .when{margin:14px auto 0;color:var(--lamp)}
 .hero .dev{margin-top:clamp(32px,5vw,56px)}
 .pause{margin-top:18px;background:none;border:1px solid #6b5b48;color:var(--bone);font:inherit;font-size:16px;padding:9px 18px;border-radius:4px;cursor:pointer}
 .pause:hover{border-color:var(--lamp)}
@@ -129,7 +134,8 @@ footer span{margin-right:auto;color:var(--bone)}
     <h1>TUMBLER</h1>
     <div class="bar"></div>
     <p class="tag">A lockpicking game you play by touch.</p>
-    <p class="when">Coming to the App Store for iPhone and iPhone Duo</p>
+    <a class="get" href="https://apps.apple.com/us/app/tumbler-lockpicking/id6847256812">Get it on the App Store</a>
+    <p class="when">Free to start, for iPhone and iPhone Duo</p>
     <div class="dev duo"><video src="video/museum.mp4" poster="img/museum.jpg" width="1400" height="984" muted loop playsinline aria-label="The game on an open iPhone Duo. Six pins are set one at a time in a moonlit museum, then the lock springs open and a card is stamped OPEN."></video></div>
     <button class="pause" type="button">Pause all video</button>
   </div>
@@ -217,6 +223,7 @@ footer span{margin-right:auto;color:var(--bone)}
     <p>The first three places, the Daily Lock and a run of Endless every day are free. One purchase opens everything else.</p>
     <div class="stamp">NO ADS. NO SUBSCRIPTION.</div>
     <p class="soft">No account either, and the game collects nothing about you.</p>
+    <a class="get" href="https://apps.apple.com/us/app/tumbler-lockpicking/id6847256812">Get it on the App Store</a>
   </div>
 </section>
 
